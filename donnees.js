@@ -69,5 +69,5 @@ const BLOCS = [['hyp', 'Hypertrophie'], ['iso', 'PIMA'], ['fmax', 'Force max'], 
 /* Raccourcis de la page 1RM */
 const LIFTS = ['Squat', 'Développé couché', 'Soulevé de terre', 'Hip thrust', 'Développé militaire', 'Rowing barre'];
 
-const DEF = { sport: 'Football', son: 1 };
+const DEF = { sport: 'Football', son: 1, ecran: 1 };
 const TEMPOS = ['3-1-X-1', '2-0-X-1', '4-0-1-0', '5-0-1-0', '3-3-X-0', '1-0-X-0'];
