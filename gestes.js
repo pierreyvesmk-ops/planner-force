@@ -68,7 +68,7 @@ const P3 = .8, PROFIL = 1.35;
 
 /* ---------- bases ---------- */
 const DOS = { mf: 'T', mx: .19, my: .05, mz: -.125, cp: [.15, -1, -.35], gr: [0, .25, 1] }, mDOS = [['barre', .225, [.315, -.092]]];
-const AV = { mf: 'T', mx: .03, my: .035, mz: .125, cp: [.15, .1, 1], gr: [0, 1, -.2] }, mAV = [['barre', .225]];
+const AV = { mf: 'T', mx: .05, my: .08, mz: .1, cp: [.25, -1, .15], gr: [0, 1, -.1], dm: [0, -.1, -1] }, mAV = [['barre', .225]];
 const COTE = { el: 9, az: 95, ef: 8, gr: 'neu' }, HAL = [['hal']];
 const GOB = { mf: 'T', mx: -.115, my: -.1, mz: .2, cp: [.5, -1, .1], gr: 'neu' };
 const BRAS_AV = { el: 85, az: 5, ef: 6, gr: [0, -1, 0], po: .15 }, HANCHES = { mf: 'T', mx: .05, my: -.34, mz: .07, cp: [1, 0, -.4], gr: [-1, 0, -.3], po: .6 }, CROISE = { mf: 'T', mx: -.2, my: -.08, mz: .14, cp: [.5, -1, .2], gr: [0, 0, -1], po: .4 };
@@ -80,7 +80,7 @@ def('Squat', 'squat', S(DOS, eD, mDOS));
 def('Squat avec pause', 'squat', S(DOS, eD, mDOS, { p: [.4, 2.2] }));
 def('Squat barre basse', 'squat', S({ ...DOS, my: .0, mz: -.14 }, [.38, -.13], [['barre', .225, [.265, -.11]]], {}, { tib: 25, fem: 88 }));
 def('Squat barre devant', 'squat', S(AV, eA, mAV, {}, { tib: 36, fem: 92 }));
-def('Squat barre de sécurité', 'squat', S({ mf: 'T', mx: -.03, my: -.0, mz: .2, cp: [.2, -1, .1], gr: 'neu' }, [.44, -.06], mDOS));
+def('Squat barre de sécurité', 'squat', S({ mf: 'T', mx: -.03, my: -.0, mz: .2, cp: [.2, -1, .1], gr: 'neu' }, [.44, -.06], [...mDOS, ['poignees', [.15, .33, .02]]]));
 def('Squat gobelet', 'squat', S(GOB, e0, [['gob', 'kb']], {}, { tib: 35, fem: 94 }));
 def('Squat haltères', 'squat', S({ mf: 'E', mx: .1, my: -.585, mz: .0, gr: 'neu' }, e0, HAL, {}, { tib: 30, fem: 78 }));
 def('Squat ceinture', 'squat', S({ ...GOB, mx: -.06 }, [.2, .04], [['elast', 'h', [0, .06, .06]], ['boite', 0, .03, .04, .5, .05, .4, 0, 'noir']], {}, { tib: 30, fem: 86 }));
@@ -93,7 +93,7 @@ const RAIL = z => [['boite', -.53, 1.05, z, .04, 2.1, .04, 0, 'acier'], ['boite'
 def('Squat Smith machine', 'squat', S({ ...DOS, fz: .08 }, eD, [...mDOS, ...RAIL(-.06)], {}, { tib: 16, fem: 88 }));
 for (const k in { 'Squat Smith machine': 1 }) G[k].cles.forEach(x => { x.ez = -.1; });
 def('Squat au-dessus de la tête', 'squat', S({ mf: 'E', mx: .3, my: .53, mz: -.03, cp: [1, .2, -.5], gr: [0, 0, 1] }, [.5, -.02], mAV, {}, { tib: 35, fem: 90 }));
-def('Squat Zercher', 'squat', S({ mf: 'T', mx: -.06, my: -.06, mz: .3, cp: [.4, -1, .1], gr: [0, 0, -1] }, [.2, .2], [['barre', .225, [.07, .2]]], {}, { tib: 34, fem: 88 }));
+def('Squat Zercher', 'squat', S({ mf: 'T', mx: -.06, my: -.06, mz: .3, cp: [.4, -1, .1], gr: [0, 0, -1] }, [.2, .2], [['barre', .225, 'ee']], {}, { tib: 34, fem: 88 }));
 def('Squat hack|Squat pendulum', 'presse', ex({ fx: .14, fz: .28, ou: 12, ly: 0, ...{ mf: 'T', mx: .02, my: .1, mz: .06, cp: [.3, -1, .2], gr: 'neu' } }, { by: .9, bz: -.02, tr: -22 }, { by: .5, bz: -.18, tr: -22 }, { v: PROFIL, mat: [['boite', 0, .9, -.33, .42, 1.3, .06, -22, 'cuir'], ['boite', 0, .02, .3, .6, .04, .4, 0, 'acier']] }));
 def('Squat fendu|Fente tenue', 'fente', ex({ fz0: .32, fz1: -.5, ta1: 52, fx: .11, ou: 4, tr: 6, ...HANCHES }, { tib: -12, fem: 26 }, { tib: 6, fem: 84 }, { v: PROFIL }));
 def('Fente tenue', 'fente', iso({ fz0: .32, fz1: -.5, ta1: 52, fx: .11, ou: 4, tr: 6, ...HANCHES, tib: 5, fem: 80 }, { fem: 78 }, { v: PROFIL }));
@@ -213,7 +213,7 @@ def('Squat sumo haltère', 'squat', ex({ fx: .38, ou: 38, ge: 42, mf: 'E', mx: -
 const MOL = (bras, mat, o = {}, x = {}) => co({ fx: .1, ou: 4, tib: 2, fem: 2, tr: 1, fy: .1, ...bras, ...o }, { ta: -14 }, { ta: 40 }, { v: PROFIL, mat: [...mat, ['boite', 0, .05, .12, .6, .1, .2, 0, 'bois']], p: [.3, .6], ...x });
 def('Élévation des talons', 'mollet', MOL({ ...HANCHES }, [], { fy: 0 }, { mat: [] })); G['Élévation des talons'].cles[0].ta = 0;
 def('Mollets debout machine', 'mollet', MOL({ mf: 'T', mx: .04, my: .1, mz: .12, cp: [.3, -1, .3], gr: 'neu' }, [['boite', -.16, 1.52, .0, .12, .07, .34], ['boite', .16, 1.52, .0, .12, .07, .34]]));
-G['Mollets debout machine'].mat = [['boite', 0, .05, .12, .6, .1, .2, 0, 'bois'], ['barre', 0, [.33, -.1], .4]];
+G['Mollets debout machine'].mat = [['boite', 0, .05, .12, .6, .1, .2, 0, 'bois'], ['barre', 0, [.33, -.1], .4], ['poignees', [.14, .33, .04]]];
 def('Mollets à la barre', 'mollet', MOL(DOS, mDOS)); def('Mollets iso', 'isot', iso({ fx: .1, ou: 4, tib: 2, fem: 2, tr: 1, ...DOS, ta: 16 }, { ta: 18 }, { v: PROFIL, mat: [['barre', 0, [.315, -.092]], ['barrefixe', [1.43, -.13]]] }));
 def('Mollets unipodal sur marche', 'mollet', MOL({ ...DEBA }, [], { ref: 0, hf1: 20, kf1: 70 })); G['Mollets unipodal sur marche'].mat.push(...APPUI);
 const MAS = { ...ASS(.46), tr: 2, fx: .12, fz: .38, ou: 3, mf: 'E', mx: -.02, my: -.28, mz: .32, gr: [0, -1, 0], cp: [1, 0, -.4] }, mMAS = [['boite', 0, .42, 0, .42, .08, .4], ['boite', 0, .2, 0, .1, .4, .1, 0, 'noir'], ['boudin', 8, -.34, .1, .46, .05]];
@@ -229,7 +229,7 @@ const jb = { fx: .13, ou: 6, gr: 'neu', po: .3, el: 8, az: 30, ef: 15 };
 const JUMP = (h, o = {}, x = {}) => sq({ ...jb, ...o }, [{ ...HAUT, tr: 0 }, { ...LOAD, ...DEP }, { ...EXT, ta: 32, ...VOL, el: 110 }, { ...EXT, ta: 45, sy: h, ...VOL }, { ...EXT, tib: 8, fem: 12, ta: 24, ...VOL, el: 110 }, AMO], [.5, .24, .26, .26, .2, .55], [.5, .02, 0, 0, 0, .3], { v: PROFIL, ...x });
 def('Saut contre-mouvement', 'saut', JUMP(.38));
 def('Squat jump', 'saut', { ...JUMP(.34, {}, { p: [.3, 1, 0, 0, 0, .3] }), cles: JUMP(.34, HANCHES).cles.map(x => { const y = { ...x }; for (const k of ['el', 'az', 'ef']) delete y[k]; return y; }) });
-def('Jump squat barre', 'saut', { ...JUMP(.2), cles: JUMP(.2).cles.map(x => { const y = { ...x, ...DOS, eq: eD }; for (const k of ['el', 'az', 'ef', 'tr']) delete y[k]; return y; }), mat: mDOS });
+def('Jump squat barre', 'saut', { ...JUMP(.2), cles: JUMP(.2).cles.map(x => { const y = { ...x, ...DOS, po: 1, eq: eD }; for (const k of ['el', 'az', 'ef', 'tr']) delete y[k]; return y; }), mat: mDOS });
 def('Saut barre hexagonale', 'saut', { ...JUMP(.2), cles: JUMP(.2).cles.map(x => { const y = { ...x, mf: 'E', mx: .11, my: -.585, mz: .02, gr: 'neu', po: 1 }; for (const k of ['el', 'az', 'ef']) delete y[k]; return y; }), mat: [['hex']] });
 def('Saut genoux-poitrine', 'saut', sq(jb, [{ ...LOAD, ...DEP }, { ...EXT, ta: 32, ...VOL, el: 90 }, { by: 1.38, bz: 0, tr: 16, hf: 112, kf: 110, el: 70, az: 10, ef: 50 }, { ...EXT, ta: 30, el: 70, az: 20, ef: 30 }], [.24, .28, .28, .25], [.1, 0, .03, 0], { v: PROFIL }));
 { const g = G['Saut genoux-poitrine']; const J = (y, r) => ({ ...jb, by: y, bz: -.02, ...r }); g.cles = [J(.72, { bz: -.24, tr: 40, ...DEP }), J(.99, { ta: 34, tr: 4, el: 90, az: 10 }), J(1.36, { tr: 14, fy: .78, fz: .22, el: 62, ef: 40 }), J(.97, { ta: 30, tr: 4, el: 60 })]; }
@@ -284,7 +284,7 @@ def('Pompes scapulaires', 'scap', co(POM, { pl: 22.5, av: -.03 }, { pl: 26, av: 
 def('Pompes piquées', 'press', ex({ ...POM, mx: .26, mz: .1 }, { tr: 128, by: .82, bz: -.42, fz: -.78, ta: 45, te: 0 }, { tr: 138, by: .72, bz: -.38, fz: -.78, ta: 50, te: 10 }, { v: PROFIL }));
 def('Pompes en appui renversé', 'press', ex({ tr: 180, te: 0, hf: 0, kf: 2, pf: 20, mf: 'W', mx: .28, my: .03, gr: 'plat', po: 0, cp: [.8, .3, 1], mz: -.12, dg: [.1, 0, -1] }, { by: 1.04, bz: -.13 }, { by: .72, bz: -.16 }, { v: PROFIL, mat: [['boite', 0, 1, .08, 1.2, 2, .05, 0, 'noir']] }));
 G['Pompes en appui renversé'].cles.forEach((x, i) => { x.mz = -.14; x.bz = -.12; x.dg = [.1, 0, 1]; }); G['Pompes en appui renversé'].mat = [['boite', 0, 1.1, -.33, 1.2, 2.2, .05, 0, 'noir']];
-const DIP = (o, mat) => ex({ hf: 8, kf: 72, mf: 'W', mx: .27, my: 1.05, mz: .0, gr: 'neu', cp: [.35, .3, -1], ...o }, { by: 1.25, bz: -.02, tr: 8 }, { by: .99, bz: -.07, tr: 26 }, { v: PROFIL - .3, mat: [['paralleles', 1.03, .27, 0], ...mat] });
+const DIP = (o, mat) => ex({ hf: 8, kf: 72, mf: 'W', mx: .27, my: 1.05, mz: .0, gr: 'neu', cp: [.35, .3, -1], ...o }, { by: 1.25, bz: -.02, tr: 8 }, { by: .99, bz: -.07, tr: 26 }, { v: PROFIL - .3, mat: [['paralleles', 1.05, .27, 0], ...mat] });
 def('Dips', 'dips', DIP({}, [])); def('Dips lestés', 'dips', DIP({}, [['lest']]));
 def('Dips sur banc', 'dips', ex({ fx: .1, fz: .78, fi: -22, mf: 'W', mx: .24, my: .47, mz: -.06, gr: 'plat', po: .2, cp: [.2, .2, -1], dg: [0, -.2, 1] }, { by: .6, bz: .1, tr: 0 }, { by: .35, bz: .13, tr: 2 }, { v: PROFIL, mat: [['boite', 0, .21, -.1, .9, .42, .3]] }));
 def('Pull-over haltère', 'fly', ex({ ...COU(), mf: 'E', mx: -.12, gr: [-.3, 1, 0], cp: [.8, 0, -.4] }, { my: .55, mz: .04 }, { my: .1, mz: -.52 }, { v: PROFIL, mat: [BANC, ['gob', 'hal']] }));
@@ -427,13 +427,13 @@ def('Turkish get-up', 'tgu', sq({ ...K1, te: 0 }, [
 
 /* ---------- haltérophilie ---------- */
 const FL = { tib: 19, fem: 70, tr: 58, my: -.59, mz: -.03 }, GE = { tib: 4, fem: 40, tr: 56, my: -.59, mz: -.05 }, HA = { tib: 14, fem: 22, tr: 12, my: -.58, mz: .1 }, TX = { tib: 1, fem: 1, tr: -6, ta: 32, hs: .04, my: -.53, mz: .11 };
-const E_ = { fx: .13, ou: 12, ge: 16, mf: 'E', mx: .06, gr: [0, 0, -1], cp: [1, .2, -.3] }, RA = { mx: .03, my: .035, mz: .125, cp: [.25, .05, 1], gr: [0, 1, -.2] };
+const E_ = { dm: [0, -.1, -1], dw: 0, fx: .13, ou: 12, ge: 16, mf: 'E', mx: .06, gr: [0, 0, -1], cp: [1, .2, -.3] }, RA = { dw: 1, mx: .05, my: .08, mz: .1, cp: [.25, -1, .15], gr: [0, 1, -.1], dm: [0, -.1, -1] };
 const HP = { tib: 2, fem: 3, tr: 0, ta: 28, my: -.14, mz: .15, cp: [1, .6, .1], gr: [0, -.3, -1] }, TO = { tib: 10, fem: 20, tr: 4, my: -.02, mz: .22, cp: [1, -.1, .7], gr: [0, .6, -.5] };
 const CB = { tib: 34, fem: 88, tr: 24, ...RA }, CH = { tib: 20, fem: 42, tr: 10, ...RA }, CD = { ...HAUT, tr: 0, ...RA }, RESET = { ...HA, my: -.58 };
 const CL = (k, t, p, x = {}) => sq(E_, k, t, p, { v: PROFIL - .15, mat: mB, ...x });
 def('Épaulé', 'halt', CL([FL, GE, HA, TX, HP, TO, CB, CD, HA], [.6, .35, .2, .18, .18, .28, .9, .9, 1.1], [.6, 0, 0, 0, 0, 0, .25, .5, 0])); def('Épaulé debout', 'halt', CL([FL, GE, HA, TX, HP, TO, CH, CD, HA], [.6, .35, .2, .18, .18, .22, .6, .9, 1.1], [.6, 0, 0, 0, 0, 0, .2, .5, 0]));
-def('Épaulé suspendu', 'halt', CL([{ ...CD, ...{ my: -.58, mz: .08, cp: E_.cp, gr: E_.gr, mx: .06 } }, GE, HA, TX, HP, TO, CB, CD], [.7, .3, .18, .18, .18, .28, .9, 1.2], [.4, .1, 0, 0, 0, 0, .25, .5]));
-const JT = { mx: .09, my: .58, mz: 0, cp: [1, -.2, .2], gr: [0, 0, 1] }, JM = { mx: .07, my: .2, mz: .14, cp: [.6, -1, .6], gr: [0, .7, .6] };
+def('Épaulé suspendu', 'halt', CL([{ ...CD, ...{ my: -.58, mz: .08, cp: E_.cp, gr: E_.gr, mx: .06, dw: 0 } }, GE, HA, TX, HP, TO, CB, CD], [.7, .3, .18, .18, .18, .28, .9, 1.2], [.4, .1, 0, 0, 0, 0, .25, .5]));
+const JT = { dw: 0, mx: .09, my: .58, mz: 0, cp: [1, -.2, .2], gr: [0, 0, 1] }, JM = { dw: .3, mx: .07, my: .2, mz: .14, cp: [.6, -1, .6], gr: [0, .7, .6] };
 const SPL = { by: .8, bz: 0, tr: 0 };
 const jete = [CD, { ...CD, tib: 18, fem: 28, tr: 2 }, { ...CD, ...JM, tib: 1, fem: 1, ta: 30 }, { ...JT, tib: 20, fem: 34, tr: 4 }, { ...JT, ...HAUT, tr: 0 }];
 def('Jeté', 'halt', CL(jete, [.45, .2, .24, .8, 1.3], [.4, .02, 0, .3, .6], { v: P3 })); def('Épaulé-jeté', 'halt', CL([FL, GE, HA, TX, HP, TO, CB, ...jete, CD, HA], [.6, .35, .2, .18, .18, .28, .9, .45, .2, .24, .8, .9, .7, 1], [.5, 0, 0, 0, 0, 0, .2, .4, .02, 0, .3, .6, 0, 0]));
@@ -450,6 +450,18 @@ const KS = un({ el: 25, az: 80, ef: 8, gr: 'neu', po: .2 }, 0), kb1 = (o) => un(
 const KL = { tib: 8, fem: 46, tr: 60, ...kb1({ mf: 'E', mx: -.14, my: -.47, mz: -.28, gr: [0, 0, -1] }) }, KT = { ...HAUT, tr: 0, ta: 12, ...kb1({ mf: 'E', mx: -.06, my: -.3, mz: .3, gr: [0, -.6, -.7], cp: [1, .2, -.5] }) };
 def('Épaulé kettlebell', 'halt', { ...sq({ ...KS, fx: .18, ou: 10 }, [KL, KT, { ...HAUT, tr: 0, ...kb1({ mf: 'E', mx: -.02, my: .0, mz: .14, gr: [-1, 0, 0], cp: [.4, -1, .1] }) }, KT], [.42, .36, .8, .5], [.15, 0, .6, 0], { v: .8 }), mat: [['kb', 1, 2]] });
 def('Arraché kettlebell', 'halt', { ...sq({ ...KS, fx: .18, ou: 10 }, [KL, KT, { ...HAUT, tr: 0, ...kb1({ mf: 'E', mx: 0, my: .25, mz: .3, gr: [-.3, -.5, .8], cp: [1, .2, -.3] }) }, { ...HAUT, tr: 0, ...kb1({ mf: 'E', mx: 0, my: .59, mz: 0, gr: [0, 0, 1], cp: [1, 0, 0] }) }, KT], [.42, .26, .3, .9, .5], [.15, 0, 0, .6, 0], { v: .8 }), mat: [['kb', 1, 1]] });
+
+/* machines : des poignées là où les mains se ferment */
+for (const n of ['Presse à jambes', 'Presse à jambes unilatérale', 'Mollets à la presse', 'Extension de jambe machine', 'Extension de jambe unilatérale', 'Extension de jambe iso', 'Squat hack', 'Squat pendulum', 'Curl ischio-jambiers assis', 'Curl ischio-jambiers allongé', 'Reverse hyper', 'Hip thrust machine', 'Abduction de hanche machine', 'Adduction machine', 'Mollets assis', 'Soléaire iso assis', 'Éversion de cheville élastique', 'Pec deck', 'Élévation latérale machine', 'Oiseau machine', 'Rowing machine']) G[n] = { ...G[n], mat: [...G[n].mat, ['poignees']] };
+
+/* ballon : paumes à plat de chaque côté */
+for (const g of Object.values(G)) if (g.mat?.some(x => x[0] === 'ballon' && x[2] === 'mm')) g.cles = g.cles.map(k => ({ ...k, mx: -.064, po: .12 }));
+G['Sit-up lesté'].cles = G['Sit-up lesté'].cles.map(k => ({ ...k, mx: -.01, po: .15, gr: 'neu' }));
+/* montants verticaux */
+for (const [n, mz] of [['Poussée de traîneau', .55], ['Montée de corde', null]]) G[n].cles = G[n].cles.map(k => ({ ...k, axe: [0, 1, 0], ...(mz ? { mz } : {}) }));
+
+/* mains sur une barre : sens de la barre, pour que la paume l'entoure vraiment */
+for (const g of Object.values(G)) { const m = g.mat ?? [], b = m.find(x => x[0] === 'barre' || x[0] === 'barrefixe' || x[0] === 'roue' || x[0] === 'cable' && x[3] && x[3] !== 'corde'), z = m.some(x => x[0] === 'paralleles' || x[0] === 'hex'); if ((b || z) && !g.cles.some(k => k.axe)) g.cles = g.cles.map(k => ({ ...k, axe: z ? [0, 0, 1] : [1, 0, 0], ...(b?.[0] === 'barre' && b[2] ? { axeT: 1 } : {}) })); }
 
 export const GESTES = G, CONSIGNES = C;
 export const geste = nom => G[nom] ?? G[nom.replace(/’/g, '\'')] ?? G[nom.replace(/'/g, '’')] ?? null;
