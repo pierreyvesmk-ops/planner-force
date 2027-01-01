@@ -39,7 +39,7 @@
 
 <section class="view" id="v-train" hidden>
  <div class="head"><div><h1 id="date"></h1><p id="tsub"></p></div><div class="row tnav"><button class="pill step" id="prev" aria-label="Jour précédent">‹</button><button class="pill step" id="next" aria-label="Jour suivant">›</button><button class="pill" id="turn"></button></div></div><div class="stage"></div>
- <div class="l"><div class="scr" id="plans"></div><button class="pill" id="theure" hidden></button>
+ <div class="l"><div class="scr" id="plans"></div><div class="row"><button class="pill" id="etatb"></button><button class="pill" id="theure" hidden></button></div><div id="avis" class="glass card" hidden></div>
   <div class="glass card" id="rendu" hidden></div>
   <div class="glass card" id="obj"><div class="scr seg" id="obs"></div><div id="obt"></div></div>
   <div class="glass card" id="exc"><div id="ex"></div><div class="row"><a class="btn lien" href="#exos" id="ajout">Ajouter un exercice</a><button class="pill" id="modele">Garder comme modèle</button></div></div></div>
@@ -50,6 +50,11 @@
  <div class="l"><div id="mtap"><div><b id="mnom"></b><span class="note" id="msous" role="status"></span></div><div class="row"><button class="pill" id="mzoom">Zoom</button><button class="pill" id="mtout">Tout effacer</button><button class="pill" id="mtour"></button><button class="pill" id="mliste">Liste des muscles</button></div></div><input class="field" id="chq" type="search" placeholder="Squat, nordique, rowing…" aria-label="Chercher un exercice" autocomplete="off"><div class="scr" id="fmus"></div><div class="scr" id="fmat"></div>
   <div class="glass card"><div id="chl" class="lst"></div></div></div>
  <div class="foot"><span class="where"></span></div></section>
+
+<section class="view" id="v-etat" hidden>
+ <div class="head"><div><h1>État du jour</h1><p>Vingt secondes avant la séance.</p></div><button class="pill" data-e="fin">Terminé</button></div><div class="stage"></div>
+ <div class="l"><div class="glass card" id="ezone"></div><div class="glass card" id="eform"></div>
+  <p class="note">Enregistré sur ce téléphone seulement : ton coach ne le reçoit pas. Claquement, gonflement ou douleur vive : arrête et vois ton kiné ou ton médecin.</p></div></section>
 
 <section class="view" id="v-geste" hidden>
  <div class="head"><div><h1 id="gnom"></h1><p class="mus" id="gmus"></p></div><button class="pill" data-g="retour">Retour</button></div><div class="stage"></div>
@@ -66,6 +71,6 @@
 <div id="repos" class="glass" role="timer" hidden><i></i><span>Repos</span><b class="num" id="rt"></b><button class="pill" id="rplus">+30 s</button><button class="x" id="rx" aria-label="Arrêter le repos">×</button></div>
 <div id="veil"></div><div id="sheet" class="glass" role="dialog" aria-modal="true" aria-labelledby="sht"><header><h2 id="sht"></h2><button class="x" id="shx" aria-label="Fermer">×</button></header><div id="shb"></div></div>
 <div id="toast" class="glass" role="status"><span></span><button id="annuler" hidden>Annuler</button></div>
-<script src="exercices.js"></script><script src="exercices-plus.js"></script><script src="donnees.js"></script><script src="muscles.js"></script><script src="config.js"></script><script src="enligne.js"></script><script src="app.js"></script>
+<script src="exercices.js"></script><script src="exercices-plus.js"></script><script src="donnees.js"></script><script src="muscles.js"></script><script src="tendons.js"></script><script src="config.js"></script><script src="enligne.js"></script><script src="app.js"></script>
 <script type="module" src="corps.js"></script>
 </body></html>
