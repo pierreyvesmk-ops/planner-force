@@ -335,7 +335,7 @@ function renduHTML(d) { const r = d.rendu; if (!r || isA()) return ''; return `<
 const dernierRendu = X => { const k = Object.keys(X).filter(k => X[k]?.rendu).sort().at(-1); return k ? `. Dernier rendu : ${nomJour(k.slice(2))}${X[k].rendu.al.length ? ', à vérifier' : ''}` : ''; };
 
 /* ---------- première page ---------- */
-function dCode() { $('#cenl').hidden = Ligne.actif; }
+function dCode() { const a = Ligne.actif; $('#fcode').hidden = !a; $('#cenl').hidden = a; $('#csub').textContent = a ? 'Entre le code donné par ton coach pour voir tes séances.' : 'Aucun code à entrer pour le moment.'; $('#coach').className = a ? 'pill' : 'btn'; $('#coach').textContent = a ? 'Je suis le coach' : 'Ouvrir mon planning'; }
 const ouvreCoach = () => { C = lireCle(CCOM); if (act() && !athletes().some(a => a.id === act())) C.act = ''; D = lireCle(cleDe(act())); if (role === 'coach') setTimeout(sync, 800); };
 const prendre = (r, v) => { role = r; try { localStorage.setItem(CROLE, r); } catch (e) {} if (r === 'coach') ouvreCoach(); else entreA(v); sel = today; mois = today.slice(0, 8) + '01'; mode = 'sem'; location.hash === '#week' ? go() : location.hash = 'week'; };
 on('#coach', () => prendre('coach')); on('#essai', () => prendre('athlete', essai()));
@@ -379,7 +379,7 @@ const PAGES = { '': ['code'], athlete: ['week', 'train', 'geste'], coach: ['week
 const go = () => { const h = location.hash.slice(1), P = PAGES[role], v = P.includes(h) && (h !== 'geste' || fiche) ? h : P[0]; if (v !== view) { const de = view; view = v; cheer = ''; if (gopen) fermer(); if (v === 'train') look(null); draw(); if (v === 'exos') { if (de !== 'geste') filtre(); } return scrollTo(0, de === 'geste' && v === venant ? hautY : 0); } draw(); };
 addEventListener('hashchange', go); addEventListener('gym', draw); addEventListener('resize', () => draw()); addEventListener('pagehide', () => att && rush());
 document.addEventListener('visibilitychange', () => { if (document.hidden) return att && rush(); const n = iso(new Date()); if (n !== today) { if (sel === today) { sel = n; mois = n.slice(0, 8) + '01'; } today = n; } isA() ? majA() : sync(); draw(); });
-try { role = localStorage.getItem(CROLE) ?? ''; } catch (e) {} if (!PAGES[role]) role = '';
+try { role = localStorage.getItem(CROLE) ?? ''; } catch (e) {} if (!PAGES[role]) role = ''; /* sans base en ligne, aucun code n'existe : on entre directement */ if (!role && !Ligne.actif) role = 'coach';
 if (isA()) entreA(lireCle(CATH)); else ouvreCoach(); go();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
