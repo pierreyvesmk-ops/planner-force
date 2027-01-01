@@ -127,3 +127,6 @@ html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}button{touch-
 @media(max-width:600px) and (orientation:portrait){#mois.card{padding:14px 8px;margin-inline:-10px}.sema{grid-template-columns:30px repeat(7,minmax(0,1fr));column-gap:2px}.bloc{padding:4px 1px 4px 2px;min-height:42px!important;border-radius:7px}.bloc b{font-size:clamp(8.5px,2.55vw,11.5px);letter-spacing:-.045em}.hs u{right:3px;font-size:11px}}
 #v-code .head>div{flex:1}
 .heures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}.heures .pill{padding:0;min-width:0;font-size:15px}#theure{justify-self:start}.ath #theure{display:none}
+
+#mtap{display:grid;gap:10px}#mnom{font-size:19px}#msous{display:block;margin-top:2px}#mtap .pill{min-height:40px;padding-inline:14px}
+.lmus{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.lmus .pill{min-height:44px;height:auto;white-space:normal;text-align:left}.lmus small{margin-left:7px;opacity:.6;font-size:13px}
