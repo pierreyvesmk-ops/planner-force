@@ -14,7 +14,7 @@ Aucune étape de compilation. Ce qui est saisi reste sur le téléphone (`localS
 - `exercices-plus.js` : les exercices ajoutés
 - `corps.js`, `corps.bin` : la scène 3D et le maillage du corps
 - `muscles.js`, `muscles.bin` : les 77 muscles (noms, contours, muscles profonds), tirés de BodyParts3D
-- `tendons.js` : tendons du membre inférieur et décision selon la douleur, d'après le cours « Tendinopathies du membre inférieur »
+- `tendons.js` : tendons et décision selon la douleur, d’après le cours « Tendinopathies du membre inférieur » ; épaule et coude : mêmes règles, repères hors du cours
 - `avantbras.bin` : relief des muscles de l'avant-bras, tiré de BodyParts3D
 - `mouvement.js` : articulation du corps (os, appuis, matériel), `gestes.js` : le geste et les consignes de chaque exercice
 - `enligne.js`, `config.js` : code des athlètes et rendus de séance par une base Firebase. Sans identifiants dans `config.js`, cette partie est coupée

@@ -146,3 +146,4 @@ html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}button{touch-
 .rn .nom{display:block;width:100%;text-align:left;min-height:52px;padding:8px 0;border-top:.5px solid var(--line)}.rn .nom b,.rn .nom em{display:block}.rn .nom em{font-style:normal;font-size:14px;color:var(--ink2);margin-top:2px}
 @media(max-width:1080px) and (orientation:portrait){#v-etat>.stage{height:46dvh}}
 .zone .fixes,.rn~.fixes{justify-content:flex-start}
+.nt{margin-top:14px}
