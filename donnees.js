@@ -33,7 +33,7 @@ const MATERIEL = {
 };
 
 /* Filtres de la page Exercices : [nom, groupe du corps 3D, mots cherchés dans les muscles ou la famille (facultatif)] */
-const FILTRES = [['Pectoraux', 0], ['Dos', 1], ['Épaules', 2], ['Biceps', 3, 'biceps|brachio|(^|, )brachial'], ['Triceps', 3, 'triceps'], ['Avant-bras', 3, 'avant-bras|poignet|carpe'], ['Tronc', 4], ['Quadriceps', 5], ['Ischios', 6], ['Fessiers', 7], ['Adducteurs', 8], ['Mollets', 9], ['Haltérophilie', null, 'halterophilie'], ['Pliométrie', null, 'pliometrie'], ['Isométrie', null, '^isometrie']];
+const FILTRES = [['Pectoraux', 0], ['Dos', 1], ['Épaules', 2], ['Bras', 3], ['Biceps', 3, 'biceps|brachio|(^|, )brachial'], ['Triceps', 3, 'triceps'], ['Avant-bras', 3, 'avant-bras|poignet|carpe'], ['Tronc', 4], ['Quadriceps', 5], ['Ischios', 6], ['Fessiers', 7], ['Adducteurs', 8], ['Mollets', 9], ['Haltérophilie', null, 'halterophilie'], ['Pliométrie', null, 'pliometrie'], ['Isométrie', null, '^isometrie']];
 
 /* Exercices cités dans le cours mais absents du guide des 90. Même format que exercices.js. */
 const EXTRAS = [

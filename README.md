@@ -1,9 +1,9 @@
 # Planner Force
 
-Planification et suivi de la musculation, avec un corps 3D : agenda, exercices, réglages (séries, reps, charge, tempo, repos, RIR), 1RM, cycle et suivi de plusieurs athlètes.
+Planification et suivi de la musculation, avec un corps 3D : agenda, exercices, réglages (séries, reps, charge, tempo, repos, RIR), 1RM, cycle, geste animé de chaque exercice et suivi de plusieurs athlètes.
 Adresse : https://pierreyvesmk-ops.github.io/planner-force/
 
-Aucune étape de compilation. Ce qui est saisi reste sur le téléphone (`localStorage`) : `planner-force-1` pour soi, `planner-force-1-…` pour chaque athlète, `planner-force-commun` pour la liste d'athlètes, les modèles et les exercices créés.
+Aucune étape de compilation. Ce qui est saisi reste sur le téléphone (`localStorage`) : `planner-force-1` pour soi, `planner-force-1-…` pour chaque athlète, `planner-force-commun` pour la liste d'athlètes, les modèles et les exercices créés, `planner-force-athlete` pour le mode athlète.
 
 ## Fichiers
 
@@ -13,6 +13,8 @@ Aucune étape de compilation. Ce qui est saisi reste sur le téléphone (`localS
 - `exercices.js` : les 90 exercices du guide de renforcement
 - `exercices-plus.js` : les exercices ajoutés
 - `corps.js`, `corps.bin` : la scène 3D et le maillage du corps
+- `mouvement.js` : articulation du corps (os, appuis, matériel), `gestes.js` : le geste et les consignes de chaque exercice
+- `enligne.js`, `config.js` : code des athlètes et rendus de séance par une base Firebase. Sans identifiants dans `config.js`, cette partie est coupée
 - `three.module.min.js`, `three.core.min.js` : Three.js
 - `manifest.webmanifest`, `icone-*.png`, `sw.js` : installation et usage hors ligne
 - `qr.svg`, `apercu.png` : partage de l'appli
