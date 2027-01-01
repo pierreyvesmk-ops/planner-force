@@ -39,22 +39,30 @@ float caus(vec2 p,float t){float a=0.;for(int i=0;i<3;i++){float f=float(i);vec2
 float level(vec3 p){return uLv+(.0012+uAmp)*sin(p.x*30.+uT*2.1)+(.0010+uAmp*.8)*sin(p.z*38.-uT*1.6)+uAmp*2.2*sin(uT*5.+p.x*7.);}
 vec3 absorb(float d){return exp(-vec3(2.6,.75,.30)*(.22+d*.95));}
 `;
-const BODY_VS=`uniform float uT;vec3 br(vec3 p,vec3 n){float k=exp(-pow((p.y-1.21)/.13,2.))*smoothstep(.24,.12,abs(p.x));return p+n*k*(.0016+.0016*sin(uT*1.35));}attribute float ao,fu,mu;uniform float uS[80];varying float vS;attribute vec3 w0,w1;varying vec3 vN,vW;varying float vA,vF;varying vec3 a0,a1;varying vec4 a2;
+const BODY_VS=`uniform float uT;vec3 br(vec3 p,vec3 n){float k=exp(-pow((p.y-1.21)/.13,2.))*smoothstep(.24,.12,abs(p.x));return p+n*k*(.0016+.0016*sin(uT*1.35));}attribute float ao,fu,mu;uniform float uS[80];varying float vS;varying vec3 vR;attribute vec3 w0,w1;varying vec3 vN,vW;varying float vA,vF;varying vec3 a0,a1;varying vec4 a2;
 // jambes : ischios, fessiers, adducteurs, mollets ; le reste est le quadriceps
 vec4 jambe(vec3 p){float mo=1.-smoothstep(.45,.47,p.y),re=1.-mo,
  fe=re*smoothstep(.722,.748,p.y)*(1.-smoothstep(-.030,-.004,p.z));re-=fe;
  float is=re*(1.-smoothstep(-.022,-.004,p.z));re-=is;
  float bx=-.034-.22*(p.y-.55),ad=re*smoothstep(bx-.012,bx+.008,p.x)*smoothstep(.53,.60,p.y)*(1.-smoothstep(.036,.054,p.z));
  return vec4(is,fe,ad,mo);}
-void main(){vS=uS[int(mu+.5)];vec4 w=modelMatrix*vec4(br(position,normal),1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vA=ao;vF=fu;a0=w0;a2=jambe(position)*w1.z;a1=vec3(w1.xy,w1.z-dot(a2,vec4(1.)));gl_Position=projectionMatrix*viewMatrix*w;}`;
-const BODY_FS=STUDIO+`varying vec3 vN,vW;varying float vA,vF;varying vec3 a0,a1;varying vec4 a2;uniform vec3 uSkin;uniform float uFade,uFib,uVoile;varying float vS;
+void main(){vR=position;vS=uS[int(mu+.5)];vec4 w=modelMatrix*vec4(br(position,normal),1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vA=ao;vF=fu;a0=w0;a2=jambe(position)*w1.z;a1=vec3(w1.xy,w1.z-dot(a2,vec4(1.)));gl_Position=projectionMatrix*viewMatrix*w;}`;
+/* relief des muscles de l'avant-bras, lu dans une image enroulée autour du bras : hauteur, fibres, creux */
+const BODY_FS=STUDIO+`varying vec3 vR;uniform sampler2D tAv;uniform vec2 uAvY;uniform vec4 uAvX,uAvZ;uniform float uAv;
+varying vec3 vN,vW;varying float vA,vF;varying vec3 a0,a1;varying vec4 a2;uniform vec3 uSkin;uniform float uFade,uFib,uVoile;varying float vS;
 void main(){vec3 n0=normalize(vN),v=normalize(cameraPosition-vW);
  // fibres: fine ridges that run along each muscle
 float cov=clamp(a0.x+a0.y+a0.z+a1.x+a1.y+a1.z+dot(a2,vec4(1.)),0.,1.);vec2 df=vec2(dFdx(vF),dFdy(vF));float fw=length(df),ok=cov*(1.-smoothstep(5.,9.,fw));
- vec2 A=n1(vF*.42),B=n1(vF*.17+9.),C=n1(vF*1.1+31.);float wa=.62*(1.-smoothstep(.45,1.2,fw*.42)),wb=1.-smoothstep(.45,1.2,fw*.17),wc=.22*(1.-smoothstep(.4,1.,fw*1.1));
+ vec2 A=n1(vF*.42),B=n1(vF*.17+9.),C=n1(vF*1.1+31.);
+ float av=0.,creux=0.;vec2 dha=vec2(0.);
+ if(uAv>.5&&vR.x<-.18&&vR.y<uAvY.y&&vR.y>uAvY.x){float y=vR.y-.9;vec4 q=vec4(1.,y,y*y,y*y*y);float th=atan(vR.z-dot(q,uAvZ),vR.x-dot(q,uAvX));
+  av=smoothstep(.822,.845,vR.y)*(1.-smoothstep(.952,.985,vR.y));vec2 uv=vec2(th/6.28318531,(vR.y-uAvY.x)/(uAvY.y-uAvY.x)),ux=dFdx(uv),uy=dFdy(uv);ux.x-=floor(ux.x+.5);uy.x-=floor(uy.x+.5);
+  vec3 t=textureGrad(tAv,uv,ux,uy).xyz,tx=textureGrad(tAv,uv+ux,ux,uy).xyz,ty=textureGrad(tAv,uv+uy,ux,uy).xyz;dha=vec2(tx.x-t.x,ty.x-t.x)*1.5*av;creux=t.z*av;
+  vec2 dg=vec2(tx.y-t.y,ty.y-t.y);float fl=length(dg);if(av>.01){float m=step(.5,av);if(m>.5){df=dg;fw=fl;ok=av*(1.-smoothstep(2.,4.,fl));A=n1(t.y*.42);B=n1(t.y*.17+9.);C=n1(t.y*1.1+31.);}cov=max(cov,av);}}
+ float wa=.62*(1.-smoothstep(.45,1.2,fw*.42)),wb=1.-smoothstep(.45,1.2,fw*.17),wc=.22*(1.-smoothstep(.4,1.,fw*1.1));
  float hf=(A.x*wa+B.x*wb+C.x*wc)*ok,hd=clamp((A.y*wa*.42+B.y*wb*.17+C.y*wc*1.1),-.6,.6)*ok;
- vec3 px=dFdx(vW),py=dFdy(vW),r1=cross(py,n0),r2=cross(n0,px);float det=dot(px,r1);vec2 dh=hd*df*.00095*uFib;vec3 n=normalize(abs(det)*n0-sign(det)*(dh.x*r1+dh.y*r2));if(!(dot(n,n)>.5))n=n0;
- float nv=clamp(dot(n,v),0.,1.);float ao=pow(vA,1.55);
+ vec3 px=dFdx(vW),py=dFdy(vW),r1=cross(py,n0),r2=cross(n0,px);float det=dot(px,r1);vec2 dh=(hd*df*.00095+dha)*uFib;vec3 n=normalize(abs(det)*n0-sign(det)*(dh.x*r1+dh.y*r2));if(!(dot(n,n)>.5))n=n0;
+ float nv=clamp(dot(n,v),0.,1.);float ao=pow(vA,1.55)*mix(1.,.16,creux);
  vec3 k=normalize(vec3(-.46,.80,.50));float wrap=clamp((dot(n,k)+.18)/1.18,0.,1.);wrap=wrap*wrap;float side=clamp(dot(n,normalize(vec3(.9,.15,.35))),0.,1.);
  vec3 dif=uSkin*(vec3(1.,.97,.93)*wrap*1.25+vec3(.36,.48,.72)*side*side*.28+mix(vec3(.018,.02,.028),vec3(.085,.098,.125),n.y*.5+.5));
  vec3 r=reflect(-v,n);float f=.04+.96*pow(1.-nv,5.);vec3 sp=studio(r,.52)*.8+studio(r,.20)*.20*cov;
@@ -121,8 +129,13 @@ try{const q=new Uint8Array(await new Response((await fetch('muscles.bin')).body.
 }catch(e){console.warn('muscles',e)}
 const forme=id=>{const f=MM.f[id];if(!f)return null;if(f.g)return f.g;const dv=new DataView(f.q.buffer),pos=new Float32Array(f.v*3),ix=new Uint16Array(f.t*3);for(let c=0;c<3;c++)for(let i=0;i<f.v;i++)pos[i*3+c]=f.h.lo[c]+dv.getUint16(f.p+(c*f.v+i)*2,true)*f.h.q;const o=f.p+f.v*6;for(let c=0;c<3;c++)for(let i=0;i<f.t;i++)ix[i*3+c]=dv.getUint16(o+(c*f.t+i)*2,true);
  const b=new T.BufferGeometry();b.setAttribute('position',new T.BufferAttribute(pos,3));b.setIndex(new T.BufferAttribute(ix,1));b.computeVertexNormals();b.computeBoundingBox();return f.g=b};
+/* relief de l'avant-bras (avantbras.bin, fait par outils/avantbras.py) */
+const AV={tAv:{value:null},uAv:{value:0},uAvY:{value:new T.Vector2(0,1)},uAvX:{value:new T.Vector4},uAvZ:{value:new T.Vector4}};
+try{const q=new Uint8Array(await new Response((await fetch('avantbras.bin')).body.pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()),hl=new DataView(q.buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(q.subarray(4,4+hl))),n=h.u*h.v,o=4+hl,m=n*3,px=new Uint16Array(n*4),k=[1e-5,1/16,1/60],b=[-.005,0,0],li=new Int32Array(h.u),F=T.DataUtils.toHalfFloat;
+ for(let c=0;c<3;c++){li.fill(0);for(let y=0;y<h.v;y++){let a=0;for(let x=0;x<h.u;x++){const i=c*n+y*h.u+x;a=a+(q[o+i]|q[o+m+i]<<8)&65535;const v=li[x]=li[x]+a&65535;px[(y*h.u+x)*4+c]=F(v*k[c]+b[c])}}}
+ const t=new T.DataTexture(px,h.u,h.v,T.RGBAFormat,T.HalfFloatType);t.wrapS=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;AV.tAv.value=t;AV.uAv.value=1;AV.uAvY.value.fromArray(h.y);AV.uAvX.value.fromArray(h.x[0]);AV.uAvZ.value.fromArray(h.x[1])}catch(e){console.warn('avant-bras',e)}
 const Gb=geo(D.body),Gg=geo(D.glass),Lb=geo(D.lbody),Lg=geo(D.lglass),PV={value:new T.Matrix4};
-const uni=()=>({uT:{value:0},uK:{value:1},uAmp:{value:0},uSleep:{value:0},uRefl:{value:0},uY:{value:0},uLv:{value:-.1},uEmber:{value:col('#ff6a1f')},uEmber2:{value:col('#8f1206')},uHot:{value:col('#ffc27a')},uM:{value:Array(10).fill(0)},uSkin:{value:col('#7f8590')},uS:{value:new Float32Array(80)},uVoile:{value:1},uFade:{value:0},uFib:{value:1},uRim:{value:0},uPV:PV});
+const uni=()=>({uT:{value:0},uK:{value:1},uAmp:{value:0},uSleep:{value:0},uRefl:{value:0},uY:{value:0},uLv:{value:-.1},uEmber:{value:col('#ff6a1f')},uEmber2:{value:col('#8f1206')},uHot:{value:col('#ffc27a')},uM:{value:Array(10).fill(0)},uSkin:{value:col('#7f8590')},uS:{value:new Float32Array(80)},uVoile:{value:1},uFade:{value:0},uFib:{value:1},...AV,uRim:{value:0},uPV:PV});
 const over={transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor};
 function person(lite){const U=uni(),g=new T.Group,sh=(v,f,o)=>new T.ShaderMaterial({uniforms:U,vertexShader:v,fragmentShader:f,...o});if(lite)U.uFib.value=0;
  const bm=sh(L.BODY_VS,L.BODY_FS,{side:T.DoubleSide,transparent:true}),gm=sh(L.GLASS_VS,L.GLASS_FS,{side:T.FrontSide,...over}),
@@ -172,8 +185,8 @@ const GX=-10,GG=new T.Group;GG.position.x=GX;GG.visible=false;S.add(GG);
 let GE=null,gest=null,gt=0,gk=1,gm=[],gy=0,gyT=0,gc=null;
 const GE_G=[{value:1},{value:1}];
 const prepare=()=>{if(GE)return;const a=M.attache(D.body.pos,D.body.idx);Gb.setAttribute('os',new T.BufferAttribute(a.os,2));Gb.setAttribute('po',new T.BufferAttribute(a.po,1));
- const U=uni(),os=[M.vide(),M.vide()],vs='varying vec3 vR;'+M.OS_VS+L.BODY_VS.replace('vec4 w=modelMatrix*vec4(br(position,normal),1.);','vR=position;vec3 P0=position,N0=normal;bouge(P0,N0);vec4 w=modelMatrix*vec4(P0,1.);').replace('mat3(modelMatrix)*normal','mat3(modelMatrix)*N0'),
- fs='varying vec3 vR;'+L.BODY_FS.replace('vec3 n0=normalize(vN)','bool dos=!gl_FrontFacing;vec3 n0=normalize(vN)').replace(/}\s*$/,'if(dos)gl_FragColor.rgb*=.12;/* peau étirée sous l’aisselle */float et=length(fwidth(vW))/max(length(fwidth(vR)),1e-6);if(et>3.6)discard;gl_FragColor.rgb*=mix(1.,.15,smoothstep(1.7,2.6,et));float ai=smoothstep(.08,.12,abs(vR.x))*(1.-smoothstep(1.30,1.35,vR.y))*smoothstep(.95,1.05,vR.y),lu=min(gl_FragColor.r,min(gl_FragColor.g,gl_FragColor.b));gl_FragColor.rgb*=mix(1.,min(1.,.07/max(lu,.01)),ai);}');U.uFade.value=1;
+ const U=uni(),os=[M.vide(),M.vide()],vs=M.OS_VS+L.BODY_VS.replace('vec4 w=modelMatrix*vec4(br(position,normal),1.);','vec3 P0=position,N0=normal;bouge(P0,N0);vec4 w=modelMatrix*vec4(P0,1.);').replace('mat3(modelMatrix)*normal','mat3(modelMatrix)*N0'),
+ fs=L.BODY_FS.replace('vec3 n0=normalize(vN)','bool dos=!gl_FrontFacing;vec3 n0=normalize(vN)').replace(/}\s*$/,'if(dos)gl_FragColor.rgb*=.12;/* peau étirée sous l’aisselle */float et=length(fwidth(vW))/max(length(fwidth(vR)),1e-6);if(et>3.6)discard;gl_FragColor.rgb*=mix(1.,.15,smoothstep(1.7,2.6,et));float ai=smoothstep(.08,.12,abs(vR.x))*(1.-smoothstep(1.30,1.35,vR.y))*smoothstep(.95,1.05,vR.y),lu=min(gl_FragColor.r,min(gl_FragColor.g,gl_FragColor.b));gl_FragColor.rgb*=mix(1.,min(1.,.07/max(lu,.01)),ai);}');U.uFade.value=1;
  for(const c of[0,1]){const b=new T.Mesh(Gb,new T.ShaderMaterial({uniforms:{...U,uQ:{value:os[c].q},uO:{value:os[c].o},uP:{value:M.PIV},uG:GE_G[c]},vertexShader:vs,fragmentShader:fs,side:T.DoubleSide}));b.scale.x=c?-1:1;b.frustumCulled=false;GG.add(b)}
  const sol=new T.Mesh(new T.PlaneGeometry(7,7),new T.ShaderMaterial({...over,vertexShader:'varying vec2 u;void main(){u=uv*7.-3.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){vec2 q=abs(fract(u*2.)-.5)/fwidth(u*2.);float l=1.-min(min(.5/fwidth(u.x*2.)-q.x,.5/fwidth(u.y*2.)-q.y),1.);float r=length(u),f=exp(-r*r*.55);gl_FragColor=vec4((vec3(.030,.035,.045)+vec3(.030,.034,.042)*max(l,0.))*f,f*.35);}'}));sol.rotation.x=-PI/2;sol.position.y=-.004;sol.renderOrder=-5;GG.add(sol);GE={U,os,at:M.atelier(std)}};
 function charge(n){prepare();gest=geste(n);gm.forEach(([o])=>{GG.remove(o)});gm=[];gt=0;gk=1;if(!gest)return;gm=GE.at(gest.mat??[]);gm.forEach(([o])=>GG.add(o));gc=M.cadre(gest);gy=gyT=gest.v??.8;
