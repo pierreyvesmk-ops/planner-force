@@ -1,16 +1,17 @@
 # Planner Force
 
-Planner de musculation en 3D : séances, charges, repas, eau, sommeil et semaine.
+Planification et suivi de la musculation, avec un corps 3D : agenda, exercices, réglages (séries, reps, charge, tempo, repos, RIR), 1RM, cycle et suivi de plusieurs athlètes.
 Adresse : https://pierreyvesmk-ops.github.io/planner-force/
 
-Aucune étape de compilation. Ce qui est saisi reste sur le téléphone (`localStorage`, clé `planner-force-1`).
+Aucune étape de compilation. Ce qui est saisi reste sur le téléphone (`localStorage`) : `planner-force-1` pour soi, `planner-force-1-…` pour chaque athlète, `planner-force-commun` pour la liste d'athlètes, les modèles et les exercices créés.
 
 ## Fichiers
 
 - `index.html`, `style.css` : la page
 - `app.js` : les écrans et les calculs
-- `donnees.js` : objectifs, séances, cycle, aliments (contenu à modifier ici)
-- `exercices.js` : la liste des exercices
+- `donnees.js` : objectifs, séances, cycle, filtres (contenu à modifier ici)
+- `exercices.js` : les 90 exercices du guide de renforcement
+- `exercices-plus.js` : les exercices ajoutés
 - `corps.js`, `corps.bin` : la scène 3D et le maillage du corps
 - `three.module.min.js`, `three.core.min.js` : Three.js
 - `manifest.webmanifest`, `icone-*.png`, `sw.js` : installation et usage hors ligne
